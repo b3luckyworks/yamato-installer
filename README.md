@@ -18,6 +18,26 @@ Mit `--check` endet das Programm nach der Vorschau. Wer den Starter vorab lesen 
     less yamato.sh
     bash yamato.sh --check
 
+## SDDM im Yamato-Stil
+
+Ab 1.11.0 wählst du in der Übersicht **SDDM · Yamato**, **GDM** oder **Anmeldung unverändert**. Bei einer Neuinstallation ohne Display Manager bleibt die Textanmeldung. Mit `--sddm` ist SDDM im Menü vorausgewählt.
+
+    curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash -s -- --sddm
+
+Auf einem bereits eingerichteten Arch mit Hyprland und UWSM kannst du ausschließlich die Anmeldung umstellen. Als normaler Benutzer ausführen. Das umfasst ein vollständiges Systemupdate mit `pacman -Syu --needed sddm`. Deine persönlichen Desktop-Dateien werden dabei nicht neu eingerichtet.
+
+    curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash -s -- --sddm-only
+
+Bestätige den Einzelaufruf mit `SDDM`. Bei einem anderen aktivierten Display Manager fragt der Installer zusätzlich nach `WECHSEL`. Er richtet den grafischen Systemstart ein und beendet keine laufende Sitzung. Bei Konflikten mit Autologin oder einer vorrangigen Theme-Einstellung zuerst die gemeldete Datei prüfen. Erst nach erfolgreichem Abschluss neu starten.
+
+Am Anmeldebildschirm ist **Hyprland (uwsm-managed)** vorausgewählt. Die Sitzung startet nach der Passwortanmeldung über die mit Hyprland ausgelieferte Datei `hyprland-uwsm.desktop`. Das normale Hyprland bleibt wählbar. Fehlt der UWSM-Eintrag, erscheint ein Hinweis. Nach der Anmeldung in Kitty prüfen:
+
+    uwsm check is-active -v hyprland.desktop && hyprctl version
+
+Für die Theme-Vorschau ohne Neustart eignet sich `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/yamato`. Im Testmodus keine echten Zugangsdaten eingeben. Der Installer verwaltet diesen Theme-Ordner und `/etc/sddm.conf.d/99-yamato.conf`. Das dunkle Anmeldedesign bleibt unabhängig vom persönlichen Desktop-Theme.
+
+Falls die Anmeldung scheitert, mit Strg+Alt+F3 zur Textkonsole wechseln und `journalctl -b -u sddm` prüfen. Um zum Standarddesign zurückzukehren, `sudo mv /etc/sddm.conf.d/99-yamato.conf /etc/sddm.conf.d/99-yamato.conf.off` ausführen und neu starten. War bislang GDM eingerichtet und ist es noch installiert, kann `sudo systemctl enable --force gdm.service` es für den nächsten Start wieder aktivieren.
+
 ## Installation
 
 - Arch-Livemedium auf x86_64 mit GDM: `bash yamato.sh --live --gdm`
