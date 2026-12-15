@@ -8,9 +8,11 @@ Auf dem offiziellen Arch-Livemedium zuerst Netzwerk und Uhrzeit prüfen. Auf bes
 
     curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash
 
-Ohne Optionen öffnet sich ab Version 1.10.0 das Terminalmenü. Mit den Pfeiltasten wechselst du zwischen Bereichen und Einträgen. Mit der Leertaste wählst du Komponenten aus. Mit `/` suchst du, mit `F5` oder `P` prüfst du die Auswahl. Mit `Q` brichst du im Menü ab. Nach der Vorschau geht es mit Enter und der Eingabe von `START` weiter.
+**Ab 1.13.0** beginnt die Neuinstallation auf dem Arch-Stick mit Arch Linux Minimal. Nach der Installation folgen die optionale Auswahl der Daten- und KI-Partitionen und das Yamato-Menü. Auf einem bereits installierten Arch öffnet sich direkt das Yamato-Menü.
 
-Auf einem bestehenden Arch kannst du **Nur Apps und Extras** wählen. Dabei bleibt die Desktop-Einrichtung aus. Die Paketinstallation umfasst ein vollständiges Systemupdate über pacman. Mit `--live --menu` oder `--current --menu` kannst du den Modus vorgeben. Ohne `--menu` behalten diese beiden Optionen den bisherigen Ablauf im Terminal.
+Im Yamato-Menü wechselst du mit den Pfeiltasten zwischen Bereichen und Einträgen. Mit der Leertaste wählst du Komponenten aus. Mit `/` suchst du, mit `F5` oder `P` prüfst du die Auswahl. `Q` beendet das Menü. Eine bereits abgeschlossene Arch-Installation bleibt erhalten.
+
+Auf einem bestehenden Arch kannst du **Nur Apps und Extras** wählen. Dabei bleibt die Desktop-Einrichtung aus. Die Paketinstallation umfasst ein vollständiges Systemupdate über pacman. Mit `--live --menu` oder `--current --menu` kannst du den Modus vorgeben. Ohne `--menu` verwenden diese beiden Optionen die vorgegebenen Yamato-Komponenten. Bei `--live` wählst du die Laufwerke weiterhin selbst.
 
 Mit `--check` endet das Programm nach der Vorschau. Wer den Starter vorab lesen möchte, kann ihn separat speichern.
 
@@ -20,19 +22,19 @@ Mit `--check` endet das Programm nach der Vorschau. Wer den Starter vorab lesen 
 
 ## Neuinstallation mit archinstall
 
-Vom offiziellen Arch-Stick auf x86_64 im gewünschten Bootmodus starten, eine Internetverbindung herstellen und die Uhrzeit prüfen. Dieser Aufruf öffnet das Yamato-Menü mit vorausgewähltem SDDM.
+Starte das offizielle x86_64-Livemedium im gewünschten Bootmodus und prüfe Internetverbindung und Uhrzeit. Dieser Aufruf wählt SDDM für das spätere Yamato-Menü vor.
 
     curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash -s -- --sddm
 
-1. Unter **Themes** das Startdesign wählen, die Pakete mit **F5** prüfen und mit **Enter** und `START` fortfahren. Erst `ARCHINSTALL` öffnet die geführte Basisinstallation.
-2. In archinstall sind **Minimal**, **NetworkManager** und **PipeWire** vorausgewählt. Du kannst sie ändern. Prüfe Sprache, Tastatur, Spiegelserver, Systemlaufwerk, Partitionen und Dateisystem, Verschlüsselung, Bootloader, Kernel, Hostname, Zeitzone, Netzwerk und Zusatzpakete. Lege ein normales Konto mit sudo und Passwort an. Für ein bereits vorbereitetes Layout muss das Ziel unter `/mnt` liegen.
-3. **Löschmarkierungen und Laufwerk vor dem Bestätigen kontrollieren.** Andere SSDs und externe Datenträger sind nicht gesperrt. Yamato wählt kein Laufwerk aus.
-4. Nach erfolgreicher Installation **Exit** wählen. Das System muss eingehängt bleiben. Jetzt liest Yamato die Einstellungen des Zielsystems. Bei einem einzigen passenden Konto geht es automatisch weiter. Bei mehreren Konten wählst du eines aus. Die Passwörter bleiben bei archinstall.
-5. Hinweise zu sudo, Netzwerk, Bootloader und Systempartitionen prüfen. Mit `YAMATO` die Paketinstallation und die Einrichtung des Benutzerprofils starten. Erst nach erfolgreichem Abschluss neu starten.
+1. **Arch Linux Minimal installieren.** Sichere deine Daten. Öffne mit `ARCHINSTALL` die geführte Installation. Minimal, NetworkManager und PipeWire sind vorausgewählt. Wähle in archinstall nur die Systemplatte. **Andere Laufwerke sind hier nicht gesperrt.** Prüfe Modell, Größe, Seriennummer und alle Löschmarkierungen. Lege Dateisystem, Verschlüsselung, Bootloader, Sprache, Tastatur und ein Konto mit sudo fest. Wähle nach erfolgreicher Installation **Exit** und lass das System unter `/mnt` eingehängt. Starte noch nicht neu.
+2. **Daten und KI zuordnen.** Externe Datenlaufwerke kannst du jetzt anschließen. Mit **A** zeigst du geeignete Partitionen an. Mit **Enter** überspringst du den Schritt. Wähle für Daten (`/mnt/data`) und KI-Modelle (`/mnt/ai`) jeweils eine eigene Partition oder **0** zum Überspringen. Der Modellordner für Yamato AI Control ist `/mnt/ai/Yamato-AI`.
+3. **Yamato einrichten.** Wähle Hardwarepakete, Anmeldung, Apps und Theme. Prüfe mit **F5** die Vorschau und bestätige mit **Enter** und `START`. Bei mehreren Benutzerkonten wählst du das gewünschte Konto aus. Erst `YAMATO` übernimmt die Zusatzlaufwerke in die fstab des Zielsystems und startet das Paketupdate. Starte nach erfolgreichem Abschluss neu.
+
+Die Zusatzauswahl unterstützt vorhandene Partitionen mit ext4, XFS, Btrfs oder exFAT und eindeutiger UUID. Bereits verwendete Laufwerke werden ausgeblendet. Yamato formatiert die Zusatzpartitionen nicht und kopiert keine Daten darauf. Ab dem nächsten Start bindet systemd sie bei Bedarf ein. Leere Laufwerke und verschlüsselte Container werden in diesem Schritt nicht eingerichtet.
 
 Yamato verwendet die installierte Basis weiter. Es partitioniert kein zweites Mal, setzt keine Zugangsdaten neu und aktiviert keinen konkurrierenden Netzwerkdienst. Der Desktop bringt NetworkManager als Paket mit. Für die WiFi-Control-App wird ein aktiver NetworkManager benötigt. Fehlende PulseAudio-Kompatibilität wird über PipeWire ergänzt. Beim ersten Einrichten übernimmt Hyprland ein erkennbares System-Tastaturlayout. Bei unbekannter Zuordnung gilt die deutsche Yamato-Vorgabe. Vorhandene Tastaturdateien und die Regeln für einzelne Geräte bleiben erhalten.
 
-**Fortsetzen nach Unterbrechung** geht bei vollständig eingehängtem Arch-System samt den in der fstab genannten Systempartitionen. Prüfe das Ziel mit `findmnt -R /mnt`. Mit diesem Aufruf kannst du Apps und Theme erneut auswählen, ohne die Partitionierung aufzurufen.
+**Fortsetzen nach Unterbrechung** geht bei vollständig eingehängtem Arch-System samt den in der fstab genannten Systempartitionen. Prüfe das Ziel mit `findmnt -R /mnt`. Mit diesem Aufruf kannst du bei der Auswahl der Zusatzlaufwerke fortsetzen. Die Partitionierung wird übersprungen. Bereits übernommene fstab-Einträge bleiben erhalten.
 
     curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash -s -- --target /mnt --menu --sddm
 
