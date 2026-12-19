@@ -7,7 +7,7 @@ yamato_start() (
     local base=https://api.github.com/repos/b3luckyworks/yamato-hyprland/releases
     case "${1:-}" in
         --help|-h)
-            printf '%s\n' 'Yamato · Arch Linux' '--check    Paketvorschau' '--live     offizielles x86_64-Livemedium' '--current  vorhandenes Arch / Arch Linux ARM' '--menu     Terminalmenü' '--target /mnt   Eingehängtes Ziel nach archinstall einrichten' '--theme ID  Startdesign auswählen' '--gdm      zusätzlich GDM einrichten' '--sddm     SDDM mit Yamato und Hyprland (uwsm-managed)' '--sddm-only  SDDM und Theme Manager einrichten, inkl. Systemupdate' '--p1       ThinkPad-P1-Profil erzwingen' '--radeon   externe Radeon vorbereiten'
+            printf '%s\n' 'Yamato · Arch Linux' '--check    Paketvorschau' '--live     offizielles x86_64-Livemedium' '--current  vorhandenes Arch / Arch Linux ARM' '--menu     Terminalmenü' '--target /mnt   Eingehängtes Ziel nach archinstall einrichten' '--theme ID  Startdesign auswählen' '--gdm      zusätzlich GDM einrichten' '--sddm     SDDM mit Yamato und Hyprland (uwsm-managed)' '--sddm-only  SDDM und Theme Manager einrichten, inkl. Systemupdate' '--p1       ThinkPad-P1-Profil erzwingen' '--profile p1  4K-Profil (200 % intern), ab 1.14.4' '--radeon   externe Radeon vorbereiten'
             exit 0;;
     esac
     for tool in curl python3 sha256sum mktemp; do
