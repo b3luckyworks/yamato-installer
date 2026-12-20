@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+yamato_short_start() (
+    set -euo pipefail
+    umask 077
+    dir=$(mktemp -d)
+    trap 'rm -rf -- "$dir"' EXIT
+    curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 20 --retry 2 \
+        https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh \
+        -o "$dir/install.sh"
+    bash "$dir/install.sh" "$@"
+)
+yamato_short_start "$@"
