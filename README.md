@@ -2,6 +2,14 @@
 
 Öffentlicher Starter für den privaten Yamato-Desktop. Er lädt das neueste freigegebene Paket von GitHub, vergleicht dessen SHA-256-Prüfsumme mit den Release-Metadaten und startet den Assistenten. Für den Download brauchst du Zugriff auf das private Projekt. Der Starter nutzt eine vorhandene GitHub-CLI-Anmeldung oder fragt verdeckt nach einem kurzlebigen, auf das Projekt begrenzten Token mit **Contents: Read**.
 
+## Yamato Setup 2.0 RC 1 (optional)
+
+Der stabile Starter bleibt Standard. Die neue Rust/Ratatui-Oberfläche lässt sich zuerst ohne Änderungen ansehen:
+
+    curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash -s -- --setup-2 --current --profile p1 --sddm --preview-only
+
+Mit Esc schließen oder F5 und Enter für die reine Vorschau. Ohne `--preview-only` folgt die tatsächliche Installation; `--current` partitioniert nicht. Für die offizielle x86_64 Arch-ISO `--setup-2 --live` verwenden. Archinstall führt die Datenträger-/Benutzer-/LUKS-Auswahl weiterhin selbst aus. ARM64 benötigt ein vorhandenes Basissystem. `--classic-menu` verwendet das bisherige Menü. Der RC ist noch nicht auf realer Hardware oder in einer vollständigen Neuinstallations-VM qualifiziert. GitHub-Prüfsumme und private Repo-Anmeldung bleiben verpflichtend.
+
 ## Start
 
 Auf dem offiziellen Arch-Livemedium zuerst Netzwerk und Uhrzeit prüfen. Auf bestehenden Arch-Systemen als normaler Benutzer starten. Bash, curl, Python ab 3.11 und coreutils werden benötigt.
