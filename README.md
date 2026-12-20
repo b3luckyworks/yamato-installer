@@ -1,8 +1,16 @@
 # Yamato Installer
 
-Öffentlicher Starter für den privaten Yamato-Desktop. Er lädt das neueste freigegebene Paket von GitHub, vergleicht dessen SHA-256-Prüfsumme mit den Release-Metadaten und startet den Assistenten. Für den Download brauchst du Zugriff auf das private Projekt. Der Starter nutzt eine vorhandene GitHub-CLI-Anmeldung oder fragt verdeckt nach einem kurzlebigen, auf das Projekt begrenzten Token mit **Contents: Read**.
+Öffentlicher Starter für den privaten Yamato-Desktop. Er lädt das neueste freigegebene Paket von GitHub, vergleicht dessen SHA-256-Prüfsumme mit den Release-Metadaten und startet den Assistenten. Für den Download brauchst du Zugriff auf das private Projekt. Der Starter verwendet eine vorhandene GitHub-CLI-Anmeldung. Andernfalls erscheint ein QR-Code für https://github.com/login/device. Am Handy den angezeigten Einmalcode eingeben und nur „Yamato Setup b3luckyworks“ bestätigen. Der QR-Code enthält nur die öffentliche Adresse. Ohne Kamera die Adresse direkt öffnen. Die Anmeldung benötigt auf dem Arch-Stick weder gh noch qrencode. Der Starter speichert die neuen Zugangsdaten nicht. Strg+C bricht ab. Mit `--qr` als erster Option eine neue Anmeldung starten oder mit `--token` einen auf das Projekt beschränkten Token mit **Contents: Read** verdeckt eingeben.
 
-## Yamato Setup 2.0
+## Yamato Setup 2.0.1
+
+    curl -fsSL https://b3luckyworks.github.io/yamato-installer/i | bash
+
+QR-Anmeldung mit Vorschau für ein bereits installiertes P1:
+
+    curl -fsSL https://b3luckyworks.github.io/yamato-installer/i | bash -s -- --qr --current --profile p1 --sddm --preview-only
+
+Für einen neuen Code den Starter erneut ausführen. Die Geräteanmeldung setzt die private GitHub-App und ein berechtigtes Konto voraus. Einmalcodes und Tokens nie weitergeben.
 
 Die Rust/Ratatui-Oberfläche startet automatisch. Der bisherige Schalter `--setup-2` bleibt als Alias erhalten. Vorschau für ein installiertes ThinkPad P1 ohne Paket- oder Datenträgeränderungen:
 
