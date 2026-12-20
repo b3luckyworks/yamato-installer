@@ -20,13 +20,13 @@ Mit `--check` endet das Programm nach der Vorschau. Wer den Starter vorab lesen 
     less yamato.sh
     bash yamato.sh --check
 
-## Bestehendes ThinkPad P1 Gen 8 reparieren (ab Yamato 1.14.5)
+## Bestehendes ThinkPad P1 Gen 8 reparieren
 
 Im bereits installierten Arch als normaler Benutzer (nicht root und nicht im Livemedium):
 
     curl -fsSL https://raw.githubusercontent.com/b3luckyworks/yamato-installer/main/install.sh | bash -s -- --current --menu --p1 --profile p1 --sddm
 
-Wähle Hyprland + Yamato. Das P1-Profil verwendet 150 % Skalierung am internen Display; externe Monitore werden automatisch positioniert. Die gebündelten Apps einschließlich Walker/Elephant, Wlogout und Hyprlock sind im vollständigen Desktop-Pfad eingeplant. Bei AUR-Paketen werden ggf. Bestätigungen für den geprüften Build von yay benötigt. Chrome ist auf x86_64 vorausgewählt, weitere Browser optional. Bei Fehlern einzelner Apps werden die übrigen eingerichtet und die fehlgeschlagenen am Ende gemeldet. Keine Neuinstallation, Partitionierung oder Änderung der fstab. Verwaltete Desktop-Dateien werden gesichert; persönliche Änderungen vorher separat sichern. Ab 1.14.7 aktiviert die vollständige Desktop-Installation Bluetooth über BlueZ, blendet bei Standard-GRUB die unterstützten EFI-BootNext-Einträge aus und tauscht im P1-Hyprland-Profil linke Alt- und Super-Taste. Walker erhält explizite Einstellungen zum Schließen und startet Elephant bei einer Reparatur in der laufenden Sitzung. Melde dich anschließend neu an.
+Wähle Hyprland + Yamato. Das P1-Profil verwendet 125 % Skalierung (ab Yamato 1.14.10) am internen Display; externe Monitore werden automatisch positioniert. Die gebündelten Apps einschließlich Walker/Elephant, Wlogout und Hyprlock sind im vollständigen Desktop-Pfad eingeplant. Bei AUR-Paketen werden ggf. Bestätigungen für den geprüften Build von yay benötigt. Chrome ist auf x86_64 vorausgewählt, weitere Browser optional. Bei Fehlern einzelner Apps werden die übrigen eingerichtet und die fehlgeschlagenen am Ende gemeldet. Keine Neuinstallation, Partitionierung oder Änderung der fstab. Verwaltete Desktop-Dateien werden gesichert; persönliche Änderungen vorher separat sichern. Ab 1.14.7 aktiviert die vollständige Desktop-Installation Bluetooth über BlueZ, blendet bei Standard-GRUB die unterstützten EFI-BootNext-Einträge aus und tauscht im P1-Hyprland-Profil linke Alt- und Super-Taste. Walker erhält explizite Einstellungen zum Schließen und startet Elephant bei einer Reparatur in der laufenden Sitzung. Melde dich anschließend neu an.
 
 ## Neuinstallation mit archinstall
 
