@@ -3,16 +3,15 @@
 yamato_start() (
     set +x
     set -euo pipefail
-    local tool work key id sha tag old_mask channel=stable endpoint=latest
+    local tool work key id sha tag old_mask endpoint=latest
     local base=https://api.github.com/repos/b3luckyworks/yamato-hyprland/releases
     if [[ ${1:-} == --setup-2 ]]; then
-        channel=setup2
-        endpoint=tags/v2.0.0-rc.1
+        # Compatibility with the original Setup 2 preview command.
         shift
     fi
     case "${1:-}" in
         --help|-h)
-            printf '%s\n' 'Yamato · Arch Linux' '--setup-2  Yamato Setup 2.0 RC 1 (optional, als erstes Argument)' '--preview-only  2.0-Menü ohne Änderungen ansehen' '--check    Paketvorschau' '--live     offizielles x86_64-Livemedium' '--current  vorhandenes Arch / Arch Linux ARM' '--menu     Terminalmenü' '--target /mnt   Eingehängtes Ziel nach archinstall einrichten' '--theme ID  Startdesign auswählen' '--gdm      zusätzlich GDM einrichten' '--sddm     SDDM mit Yamato und Hyprland (uwsm-managed)' '--sddm-only  SDDM und Theme Manager einrichten, inkl. Systemupdate' '--p1       ThinkPad-P1-Profil erzwingen' '--profile p1  P1-Profil (125 % intern)' '--radeon   externe Radeon vorbereiten'
+            printf '%s\n' 'Yamato · Arch Linux' '--setup-2  Kompatibilitätsoption für Setup 2.0 (als erstes Argument)' '--preview-only  2.0-Menü ohne Änderungen ansehen' '--check    Paketvorschau' '--live     offizielles x86_64-Livemedium' '--current  vorhandenes Arch / Arch Linux ARM' '--menu     Terminalmenü' '--target /mnt   Eingehängtes Ziel nach archinstall einrichten' '--theme ID  Startdesign auswählen' '--gdm      zusätzlich GDM einrichten' '--sddm     SDDM mit Yamato und Hyprland (uwsm-managed)' '--sddm-only  SDDM und Theme Manager einrichten, inkl. Systemupdate' '--p1       ThinkPad-P1-Profil erzwingen' '--profile p1  P1-Profil (125 % intern)' '--radeon   externe Radeon vorbereiten'
             exit 0;;
     esac
     for tool in curl python3 sha256sum mktemp; do
@@ -46,21 +45,16 @@ yamato_start() (
     fetch application/vnd.github+json "$endpoint" release.json || {
         echo 'GitHub-Release nicht erreichbar. Netzwerk und Leserechte prüfen.' >&2; exit 1;
     }
-    python3 -I - "$work/release.json" "$channel" > "$work/asset" <<'PY'
+    python3 -I - "$work/release.json" > "$work/asset" <<'PY'
 import json, re, sys
 with open(sys.argv[1], encoding="utf-8") as f:
     release = json.load(f)
 tag = release["tag_name"]
 if release.get("draft"):
     sys.exit("Release noch nicht veröffentlicht.")
-if sys.argv[2] == "setup2":
-    if tag != "v2.0.0-rc.1" or not release.get("prerelease"):
-        sys.exit("Unerwartetes Setup-2-Testrelease.")
-    name = "yamato-setup-2.0.0-rc.1.zip"
-else:
-    if release.get("prerelease") or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
-        sys.exit("Unerwartetes stabiles Release.")
-    name = "yamato-hyprland-install-" + tag[1:] + ".zip"
+if release.get("prerelease") or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+    sys.exit("Unerwartetes stabiles Release.")
+name = "yamato-hyprland-install-" + tag[1:] + ".zip"
 assets = [a for a in release["assets"] if a["name"] == name and a["state"] == "uploaded"]
 if len(assets) != 1:
     sys.exit("Installationsarchiv fehlt.")
